@@ -1,0 +1,10 @@
+AC|检查项|期望|实测|证据文件
+AC4|POST /api/apply 缺少 human_check_token|HTTP 400 + code=missing_human_check_token|HTTP 400 + code=missing_human_check_token + 未生成线索|docs/checks/ac4-missing-token.log
+AC1|线索字段与表单一致 + UTM 归因|7 个表单字段一致；attribution.utm_source=e2e、utm_campaign=apply|phone=13800138014 industry=先进制造 seats=8 utm=e2e/apply|docs/checks/ac1-leads-sample.log
+AC2|first_contact_due_at - created_at|timedelta(hours=24)|1 day, 0:00:00（created=2026-12-06T12:41:39.481140+00:00）|docs/checks/ac-states.log
+AC3|同手机号 10 分钟内二次提交|线索数=1 且提示「我们已经收到您的申请」|线索数=1 提示=我们已经收到您的申请 复用 lead_id=49ffc7b2-62af-42f6-960c-fb61d5b59107|docs/screenshots/04-duplicate-received.png
+AC1|页面提交后线索入库（浏览器路径）|result 可见、表单隐藏、线索字段与 UTM 一致|lead=50eda62c-652d-4b21-ab56-bbf78c265446 status=new utm=e2e/apply|docs/screenshots/03-submit-success.png, docs/screenshots/06-leads-api.png
+AC2|页面展示首次联系截止时间|created_at + 24h（UTC ISO）|due-created=1 day, 0:00:00|docs/screenshots/03-submit-success.png
+AC3|浏览器内 10 分钟内二次提交|第二条提示「我们已经收到您的申请」，该手机号线索数=1|线索数=1 提示文案命中页面|docs/screenshots/04-duplicate-received.png
+AC4|未勾选隐私授权时的提交入口|按钮 disabled + 提示文案常驻|disabled / 勾选后 enabled / 取消勾选再次 disabled|docs/screenshots/01-form-consent-required.png
+AC4|缺少 token 的接口调用|HTTP 400 + code=missing_human_check_token + 访问日志留痕|HTTP 400 code=missing_human_check_token|docs/screenshots/05-missing-token-400.png, docs/checks/server-access.log

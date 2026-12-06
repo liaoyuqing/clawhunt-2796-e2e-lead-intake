@@ -1,0 +1,13 @@
+# 证据：AC4 缺少人机校验 token 的接口响应
+# 生成方式：python scripts/probe_400.py（请求体不含 human_check_token）
+# 说明：运行地址在运行时由 serve.py 打印，按仓库卫生要求不写入文件。
+
+HTTP 400
+{
+  "detail": {
+    "code": "missing_human_check_token",
+    "message": "缺少人机校验 token，本次提交未被接收",
+    "field": "human_check_token"
+  }
+}
+RESULT PASS

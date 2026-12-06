@@ -1,0 +1,21 @@
+...........                                                              [100%]
+============================== warnings summary ===============================
+tests/test_api_contract.py::test_missing_human_token_returns_400
+  C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\websockets\legacy\__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+tests/test_api_contract.py::test_missing_human_token_returns_400
+  C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\uvicorn\protocols\websockets\websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 8 durations =============================
+2.17s setup    tests/test_e2e_apply_flow.py::test_ac1_ac2_submit_flow[chromium]
+1.46s call     tests/test_e2e_apply_flow.py::test_ac1_ac2_submit_flow[chromium]
+1.27s setup    tests/test_api_contract.py::test_missing_human_token_returns_400
+1.24s teardown tests/test_e2e_apply_flow.py::test_ac4b_missing_token_400[chromium]
+0.62s call     tests/test_e2e_apply_flow.py::test_ac3_duplicate_in_browser[chromium]
+0.54s setup    tests/test_e2e_apply_flow.py::test_ac3_duplicate_in_browser[chromium]
+0.47s setup    tests/test_e2e_apply_flow.py::test_ac4a_consent_gate[chromium]
+0.43s setup    tests/test_e2e_apply_flow.py::test_ac4b_missing_token_400[chromium]
+11 passed, 2 warnings in 9.52s

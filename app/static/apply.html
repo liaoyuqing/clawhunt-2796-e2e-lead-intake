@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>入驻申请 · 会员空间平台</title>
+  <link rel="stylesheet" href="/static/apply.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="brand">星港会员空间</p>
+      <h1>入驻申请</h1>
+      <p class="lede">留下企业与联系人信息，招商顾问将在 24 小时内与您联系。</p>
+      <p class="attr-chip" id="attr-chip" hidden></p>
+    </section>
+
+    <form id="apply-form" class="card" novalidate>
+      <input type="hidden" id="utm_source" name="utm_source" />
+      <input type="hidden" id="utm_campaign" name="utm_campaign" />
+      <input type="hidden" id="utm_medium" name="utm_medium" />
+      <input type="hidden" id="landing_path" name="landing_path" />
+      <input type="hidden" id="human_check_token" name="human_check_token" value="e2e-check-token-2049" />
+
+      <div class="field">
+        <label for="company_name">企业名称 <span class="req">必填</span></label>
+        <input id="company_name" name="company_name" type="text" autocomplete="organization" maxlength="120" required />
+      </div>
+
+      <div class="field">
+        <label for="contact_name">联系人 <span class="req">必填</span></label>
+        <input id="contact_name" name="contact_name" type="text" autocomplete="name" maxlength="40" required />
+      </div>
+
+      <div class="field">
+        <label for="phone">手机号 <span class="req">必填</span></label>
+        <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" required />
+        <p class="tip">用于招商顾问与您联系，仅在本平台内部使用。</p>
+      </div>
+
+      <div class="field">
+        <label for="industry">产业方向 <span class="req">必填</span></label>
+        <select id="industry" name="industry" required>
+          <option value="">请选择产业方向</option>
+          <option value="先进制造">先进制造</option>
+          <option value="数字贸易">数字贸易</option>
+          <option value="文化创意">文化创意</option>
+          <option value="绿色能源">绿色能源</option>
+          <option value="健康服务">健康服务</option>
+          <option value="现代物流">现代物流</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="seats_required">需求工位数 <span class="req">必填</span></label>
+          <input id="seats_required" name="seats_required" type="number" inputmode="numeric" min="1" max="500" step="1" required />
+        </div>
+        <div class="field">
+          <label for="intended_move_in_date">意向入驻时间 <span class="req">必填</span></label>
+          <input id="intended_move_in_date" name="intended_move_in_date" type="date" required />
+        </div>
+      </div>
+
+      <div class="consent-block">
+        <label class="consent">
+          <input id="consent" name="consent" type="checkbox" />
+          <span>我已阅读并同意《隐私授权说明》，同意贵方为招商联系之目的处理上述信息。</span>
+        </label>
+        <p class="hint" id="consent-hint">请先阅读并勾选隐私授权，勾选后提交按钮可用。</p>
+      </div>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <button id="submit-btn" class="submit" type="submit" disabled>提交申请</button>
+    </form>
+
+    <section id="result" class="card result" hidden>
+      <p class="result-mark" id="result-mark">✓</p>
+      <h2 id="result-title">提交成功，预计 24 小时内联系您</h2>
+      <p class="result-detail" id="result-detail"></p>
+      <button id="again-btn" class="ghost" type="button">再提交一次</button>
+    </section>
+
+    <footer class="foot">
+      <p>演示环境使用虚构企业与联系方式，不采集真实个人信息。</p>
+    </footer>
+  </main>
+  <script src="/static/apply.js"></script>
+</body>
+</html>

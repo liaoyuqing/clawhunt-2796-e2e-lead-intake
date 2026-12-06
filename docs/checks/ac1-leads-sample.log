@@ -1,0 +1,53 @@
+# 证据：AC1 线索字段与 UTM 归因（接口桩真实响应）
+# 生成方式：python scripts/apply_http.py 提交一份申请，再用 python scripts/leads_dump.py 读取线索池
+# 说明：运行地址在运行时由 serve.py 打印，按仓库卫生要求不写入文件。
+
+HTTP 201
+{
+  "status": "created",
+  "message": "提交成功，预计 24 小时内联系您",
+  "lead_id": "5c82165e-ab41-401e-82ec-50e2199978e0",
+  "created_at": "2026-12-06T12:40:13.002050+00:00",
+  "first_contact_due_at": "2026-12-07T12:40:13.002050+00:00"
+}
+HTTP 200
+{
+  "total": 1,
+  "limit": 50,
+  "offset": 0,
+  "filters": {
+    "source": "website",
+    "status": null,
+    "phone": "13800138088"
+  },
+  "items": [
+    {
+      "id": "5c82165e-ab41-401e-82ec-50e2199978e0",
+      "org_id": "5c2f9b7e-1a34-4d6f-9e21-7b0c4a88d301",
+      "site_id": "a7d1e3c5-0b42-4f18-8c6e-1d2f3a4b5c60",
+      "company_name": "云栖数贸（虚构）",
+      "contact_name": "沈禾",
+      "phone": "13800138088",
+      "industry": "数字贸易",
+      "seats_required": 12,
+      "intended_move_in_date": "2027-04-15",
+      "consent_privacy": true,
+      "source": "website",
+      "status": "new",
+      "attribution": {
+        "utm_source": "e2e",
+        "utm_campaign": "apply",
+        "utm_medium": "cpc",
+        "landing_path": "/apply",
+        "referrer": "https://partner.example.test/campaign",
+        "channel": "website",
+        "site_id": "a7d1e3c5-0b42-4f18-8c6e-1d2f3a4b5c60"
+      },
+      "first_contact_due_at": "2026-12-07T12:40:13.002050+00:00",
+      "created_at": "2026-12-06T12:40:13.002050+00:00",
+      "created_by": "website.apply",
+      "updated_at": "2026-12-06T12:40:13.002050+00:00",
+      "deleted_at": null
+    }
+  ]
+}
